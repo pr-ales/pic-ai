@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIC Plasma Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow" aria-hidden="true"></div>
+    <main class="layout">
+      <section class="panel controls-panel">
+        <h1>PIC Plasma Lab</h1>
+        <p class="subtitle">2D electrostatic PIC with Boltzmann electrons and kinetic ions</p>
+
+        <div class="control-grid" id="controls-root"></div>
+
+        <label class="toggle-item" for="object-enabled">
+          <input id="object-enabled" type="checkbox" checked />
+          Conducting object
+        </label>
+
+        <label class="inline-select mode-select" for="object-mode">
+          Mode
+          <select id="object-mode">
+            <option value="grounded">Grounded + external bias</option>
+            <option value="floating">Floating (auto potential)</option>
+          </select>
+        </label>
+
+        <label class="toggle-item" for="boundary-enabled">
+          <input id="boundary-enabled" type="checkbox" />
+          Fix boundary potentials
+        </label>
+
+        <div class="button-row">
+          <button id="play-pause-btn" class="accent">Pause</button>
+          <button id="reset-btn">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel viz-panel">
+        <header class="viz-header">
+          <h2>Plasma State</h2>
+          <label class="inline-select">
+            View
+            <select id="view-mode">
+              <option value="density">Density</option>
+              <option value="potential">Potential</option>
+            </select>
+          </label>
+        </header>
+        <canvas id="plasma-canvas" width="960" height="460"></canvas>
+      </section>
+
+      <section class="panel diag-panel">
+        <h2>Diagnostics</h2>
+        <dl id="diagnostics"></dl>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
